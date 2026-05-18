@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SOFI — Les Privat Premium untuk Siswa SD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bone:#EDE3CE;--paper:#F7F0DF;--paper-warm:#F2E9D3;--ink:#14110F;--ink-soft:#2D2924;--ink-mute:#6B655C;--wine:#5A1F2E;--wine-light:#7A2D3E;--gold:#B8965A;--gold-soft:#D4B884;--gold-pale:#E5D5B0;--olive:#6B7A4F;--line:rgba(20,17,15,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+*,*::before,*::after{cursor:none}
+html{scroll-behavior:smooth}
+body{font-family:'Manrope',sans-serif;background:var(--bone);color:var(--ink);overflow-x:hidden;line-height:1.6;-webkit-font-smoothing:antialiased}
+body::before{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");pointer-events:none;z-index:1;opacity:.7;mix-blend-mode:multiply}
+::selection{background:var(--wine);color:var(--paper)}
+h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:400;letter-spacing:-.025em;line-height:1;font-variation-settings:"opsz" 144,"SOFT" 50}
+.cursor{position:fixed;width:8px;height:8px;background:var(--ink);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:width .3s,height .3s,background .3s;mix-blend-mode:difference}
+.cursor-ring{position:fixed;width:36px;height:36px;border:1px solid var(--ink);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);transition:width .4s cubic-bezier(.34,1.56,.64,1),height .4s cubic-bezier(.34,1.56,.64,1),background .3s,border-color .3s;mix-blend-mode:difference}
+.cursor.active{width:0;height:0}
+.cursor-ring.active{width:70px;height:70px;background:var(--gold);border-color:var(--gold);mix-blend-mode:normal}
+.progress{position:fixed;top:0;left:0;height:2px;background:var(--wine);z-index:200;width:0;transition:width .1s}
+nav{position:fixed;top:0;left:0;right:0;z-index:100;padding:28px 56px;display:flex;justify-content:space-between;align-items:center;transition:all .5s cubic-bezier(.22,.61,.36,1)}
+nav.scrolled{padding:16px 56px;background:rgba(237,227,206,.85);backdrop-filter:blur(24px) saturate(1.4);-webkit-backdrop-filter:blur(24px) saturate(1.4);border-bottom:1px solid var(--line)}
+.logo{font-family:'Fraunces',serif;font-weight:500;font-size:28px;letter-spacing:.04em;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:12px;font-variation-settings:"opsz" 144}
+.logo-orb{width:12px;height:12px;background:var(--wine);border-radius:50%;position:relative}
+.logo-orb::after{content:'';position:absolute;inset:-4px;border:1px solid var(--wine);border-radius:50%;animation:orbPulse 2.5s ease-in-out infinite}
+@keyframes orbPulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.5);opacity:0}}
+.nav-links{display:flex;gap:42px;list-style:none;align-items:center}
+.nav-links a{color:var(--ink);text-decoration:none;font-size:13px;font-weight:500;letter-spacing:.02em;position:relative;padding:4px 0;transition:color .3s}
+.nav-links a::before{content:'';position:absolute;top:50%;left:-14px;width:4px;height:4px;background:var(--wine);border-radius:50%;transform:translate(-4px,-50%) scale(0);transition:transform .3s cubic-bezier(.34,1.56,.64,1)}
+.nav-links a:hover{color:var(--wine)}
+.nav-links a:hover::before{transform:translate(0,-50%) scale(1)}
+.nav-cta{background:var(--ink);color:var(--paper);padding:13px 24px;border-radius:100px;text-decoration:none;font-size:13px;font-weight:600;transition:all .4s cubic-bezier(.22,.61,.36,1);display:inline-flex;align-items:center;gap:8px;position:relative;overflow:hidden}
+.nav-cta span{position:relative;z-index:2}
+.nav-cta::before{content:'';position:absolute;inset:0;background:var(--wine);transform:translateY(101%);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.nav-cta:hover::before{transform:translateY(0)}
+.nav-cta:hover{transform:translateY(-2px)}
+.hero{min-height:100vh;padding:160px 56px 80px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center}
+.hero-bg-shapes{position:absolute;inset:0;pointer-events:none;z-index:0}
+.hero-shape{position:absolute;border-radius:50%;filter:blur(80px)}
+.hs-1{width:500px;height:500px;background:var(--wine);top:-10%;right:-10%;opacity:.18;animation:drift1 20s ease-in-out infinite}
+.hs-2{width:400px;height:400px;background:var(--gold);bottom:-10%;left:30%;opacity:.25;animation:drift2 25s ease-in-out infinite}
+.hs-3{width:300px;height:300px;background:var(--olive);top:40%;left:-5%;opacity:.15;animation:drift3 30s ease-in-out infinite}
+@keyframes drift1{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(-80px,60px) scale(1.15)}}
+@keyframes drift2{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(70px,-80px) scale(1.2)}}
+@keyframes drift3{0%,100%{transform:translate(0,0)}33%{transform:translate(60px,-40px)}66%{transform:translate(-40px,60px)}}
+.hero-content{position:relative;z-index:2;max-width:1400px;margin:0 auto;width:100%}
+.hero-meta{display:flex;justify-content:space-between;align-items:center;margin-bottom:80px;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);opacity:0;animation:fadeIn 1s .2s forwards}
+.hero-meta span{display:flex;align-items:center;gap:12px}
+.hero-meta .line{width:80px;height:1px;background:var(--ink-mute)}
+.hero-title{font-size:clamp(80px,16vw,280px);font-weight:300;letter-spacing:-.04em;margin-bottom:60px;font-variation-settings:"opsz" 144}
+.hero-title .letter{display:inline-block;opacity:0;transform:translateY(120px) rotate(8deg);animation:letterRise 1.2s cubic-bezier(.22,.61,.36,1) forwards}
+.hero-title .letter:nth-child(1){animation-delay:.5s}
+.hero-title .letter:nth-child(2){animation-delay:.6s}
+.hero-title .letter:nth-child(3){animation-delay:.7s}
+.hero-title .letter:nth-child(4){animation-delay:.8s}
+.hero-title .sub{display:block;font-size:.32em;font-style:italic;color:var(--wine);font-weight:400;margin-top:-.15em;margin-left:.05em;letter-spacing:-.02em;opacity:0;transform:translateY(40px);animation:fadeUp 1s 1.2s forwards}
+@keyframes letterRise{to{opacity:1;transform:translateY(0) rotate(0)}}
+@keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{to{opacity:1}}
+.hero-bottom{display:grid;grid-template-columns:1.3fr 1fr;gap:120px;align-items:end;margin-top:40px}
+.hero-desc{font-size:19px;color:var(--ink-soft);line-height:1.65;max-width:540px;opacity:0;transform:translateY(20px);animation:fadeUp 1s 1.4s forwards}
+.hero-desc .accent{font-family:'Fraunces',serif;font-style:italic;color:var(--wine);font-size:22px;font-weight:500}
+.hero-actions{display:flex;flex-direction:column;gap:16px;align-items:flex-end;opacity:0;animation:fadeUp 1s 1.6s forwards;transform:translateY(20px)}
+.btn-magnetic{background:var(--ink);color:var(--paper);padding:22px 36px;border-radius:100px;text-decoration:none;font-weight:600;font-size:14px;letter-spacing:.04em;display:inline-flex;align-items:center;gap:14px;position:relative;overflow:hidden;transition:transform .4s cubic-bezier(.22,.61,.36,1);border:1px solid var(--ink)}
+.btn-magnetic span{position:relative;z-index:2}
+.btn-magnetic::before{content:'';position:absolute;inset:0;background:var(--wine);transform:translateY(101%);transition:transform .5s cubic-bezier(.22,.61,.36,1);z-index:1}
+.btn-magnetic:hover::before{transform:translateY(0)}
+.btn-magnetic .arrow{width:38px;height:38px;background:var(--paper);color:var(--ink);border-radius:50%;display:grid;place-items:center;position:relative;z-index:2;transition:all .5s cubic-bezier(.22,.61,.36,1)}
+.btn-magnetic:hover .arrow{background:var(--gold);transform:rotate(45deg)}
+.btn-magnetic .arrow svg{width:16px;height:16px}
+.hero-rating{display:flex;align-items:center;gap:14px;font-size:13px;color:var(--ink-mute)}
+.hero-rating .stars{color:var(--gold);letter-spacing:2px}
+.scroll-hint{position:absolute;bottom:40px;left:50%;transform:translateX(-50%);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-mute);display:flex;flex-direction:column;align-items:center;gap:8px;opacity:0;animation:fadeIn 1s 2s forwards}
+.scroll-hint .arrow-down{width:1px;height:50px;background:var(--ink-mute);position:relative;overflow:hidden}
+.scroll-hint .arrow-down::after{content:'';position:absolute;top:-50%;left:0;width:100%;height:50%;background:var(--wine);animation:scrollDown 2s ease-in-out infinite}
+@keyframes scrollDown{to{top:100%}}
+.marquee{background:var(--ink);color:var(--paper);padding:36px 0;overflow:hidden;position:relative;z-index:3;border-top:1px solid var(--ink-soft);border-bottom:1px solid var(--ink-soft)}
+.marquee-track{display:flex;gap:80px;animation:scrollX 40s linear infinite;white-space:nowrap;width:max-content}
+.marquee-item{font-family:'Fraunces',serif;font-size:44px;font-weight:300;display:inline-flex;align-items:center;gap:80px;font-variation-settings:"opsz" 144}
+.marquee-item em{font-style:italic;color:var(--gold-soft);font-weight:400}
+.marquee-ornament{color:var(--wine-light);font-size:28px;animation:rotate 8s linear infinite;display:inline-block}
+@keyframes rotate{to{transform:rotate(360deg)}}
+@keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+section{position:relative;z-index:2}
+.section-pad{padding:160px 56px}
+.container{max-width:1400px;margin:0 auto}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-bottom:28px}
+.eyebrow::before{content:'';width:32px;height:1px;background:var(--wine)}
+.eyebrow.center{justify-content:center}
+.display{font-size:clamp(48px,7vw,110px);font-weight:300;line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
+.display em{font-style:italic;color:var(--wine);font-weight:400}
+.lead{font-size:19px;color:var(--ink-soft);line-height:1.7;max-width:600px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 1.2s cubic-bezier(.22,.61,.36,1),transform 1.2s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+.rd1{transition-delay:.1s}.rd2{transition-delay:.2s}.rd3{transition-delay:.3s}.rd4{transition-delay:.4s}
+.stats{padding:100px 56px;background:var(--paper);position:relative;z-index:3}
+.stats-row{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.stat{padding:60px 40px;background:var(--paper);position:relative;overflow:hidden;transition:background .5s}
+.stat::before{content:'';position:absolute;inset:0;background:var(--ink);transform:translateY(101%);transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.stat:hover{color:var(--paper)}
+.stat:hover::before{transform:translateY(0)}
+.stat>*{position:relative;z-index:2}
+.stat-num{font-family:'Fraunces',serif;font-size:96px;font-weight:300;line-height:1;margin-bottom:20px;display:flex;align-items:baseline;font-variation-settings:"opsz" 144}
+.stat-num em{font-style:italic;color:var(--wine);transition:color .5s}
+.stat:hover .stat-num em{color:var(--gold-soft)}
+.stat-num .plus{font-size:48px;color:var(--gold);margin-left:4px}
+.stat-label{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-mute);transition:color .5s}
+.stat:hover .stat-label{color:var(--gold-pale)}
+.manifesto{background:var(--bone);padding:200px 56px;text-align:center;overflow:hidden;position:relative}
+.manifesto-quote{font-family:'Fraunces',serif;font-size:clamp(40px,6vw,88px);font-weight:300;line-height:1.15;max-width:1200px;margin:0 auto;letter-spacing:-.025em;font-variation-settings:"opsz" 144}
+.manifesto-quote em{font-style:italic;color:var(--wine)}
+.manifesto-quote .highlight{position:relative;color:var(--gold);font-style:italic}
+.manifesto-quote .highlight::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform 1.2s .5s cubic-bezier(.22,.61,.36,1)}
+.reveal.visible .manifesto-quote .highlight::after{transform:scaleX(1)}
+.manifesto-sign{margin-top:60px;font-family:'Fraunces',serif;font-style:italic;font-size:48px;color:var(--wine);transform:rotate(-4deg);display:inline-block}
+.portrait{background:var(--paper-warm);padding:160px 56px;overflow:hidden}
+.portrait-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:120px;align-items:center;max-width:1400px;margin:0 auto}
+.portrait-frame{position:relative;aspect-ratio:4/5;background:var(--wine);overflow:hidden;box-shadow:0 40px 80px -30px rgba(20,17,15,.4);transform:rotate(-2deg);transition:transform .6s cubic-bezier(.22,.61,.36,1)}
+.portrait-frame:hover{transform:rotate(0) scale(1.02)}
+.portrait-frame::before{content:'';position:absolute;inset:20px;border:1px solid rgba(245,237,218,.3);z-index:3;pointer-events:none}
+.portrait-frame svg{width:100%;height:100%;display:block}
+.portrait-stamp{position:absolute;top:30px;right:30px;width:100px;height:100px;border:1px solid rgba(245,237,218,.4);border-radius:50%;display:grid;place-items:center;z-index:4;animation:rotate 20s linear infinite}
+.portrait-stamp svg{width:100%;height:100%;position:absolute;inset:0}
+.portrait-stamp-inner{position:relative;z-index:2;font-family:'Fraunces',serif;font-style:italic;font-size:24px;color:var(--gold-soft)}
+.portrait-caption{position:absolute;bottom:30px;left:30px;z-index:4;color:var(--paper);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;text-transform:uppercase;opacity:.85}
+.portrait-caption strong{display:block;font-family:'Fraunces',serif;font-style:italic;font-size:28px;letter-spacing:0;text-transform:none;color:var(--gold-soft);margin-bottom:4px;font-weight:400}
+.portrait-text p{font-size:18px;color:var(--ink-soft);margin-bottom:22px;line-height:1.8}
+.portrait-text p em{font-family:'Fraunces',serif;font-style:italic;color:var(--wine);font-size:22px}
+.credentials{margin-top:50px;display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.cred{padding:28px 24px;background:var(--paper-warm);transition:background .4s}
+.cred:hover{background:var(--bone)}
+.cred-mark{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.15em;color:var(--gold);margin-bottom:12px}
+.cred strong{display:block;font-family:'Fraunces',serif;font-size:24px;font-weight:500;margin-bottom:4px;font-variation-settings:"opsz" 144}
+.cred span{font-size:13px;color:var(--ink-mute)}
+.programs{background:var(--bone)}
+.programs-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:100px;gap:80px;flex-wrap:wrap}
+.programs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;perspective:1500px}
+.program-card{padding:44px 36px;background:var(--paper);border-radius:4px;position:relative;overflow:hidden;border:1px solid var(--line);transition:transform .6s cubic-bezier(.22,.61,.36,1),box-shadow .6s cubic-bezier(.22,.61,.36,1);min-height:380px;display:flex;flex-direction:column;transform-style:preserve-3d;will-change:transform}
+.program-card:hover{box-shadow:0 40px 80px -30px rgba(20,17,15,.3)}
+.program-card .ornament{position:absolute;top:0;right:0;width:100px;height:100px;background:linear-gradient(135deg,transparent 50%,var(--accent,var(--wine)) 50%);opacity:.08;transition:opacity .5s,transform .5s}
+.program-card:hover .ornament{opacity:.2;transform:scale(1.2)}
+.program-num{font-family:'Fraunces',serif;font-size:140px;font-weight:300;line-height:.9;color:var(--accent,var(--wine));opacity:.12;position:absolute;bottom:-20px;right:30px;font-style:italic;font-variation-settings:"opsz" 144;transition:all .6s cubic-bezier(.22,.61,.36,1)}
+.program-card:hover .program-num{opacity:.5;transform:scale(1.15) translateY(-10px)}
+.program-tag{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent,var(--wine));font-weight:600;margin-bottom:24px;display:flex;align-items:center;gap:10px}
+.program-tag::before{content:'';width:24px;height:1px;background:var(--accent,var(--wine))}
+.program-card h3{font-size:32px;margin-bottom:18px;font-weight:400;max-width:80%;font-variation-settings:"opsz" 144}
+.program-card h3 em{font-style:italic;color:var(--accent,var(--wine))}
+.program-card p{font-size:15px;color:var(--ink-soft);line-height:1.7;margin-bottom:32px}
+.program-subjects{margin-top:auto;display:flex;flex-wrap:wrap;gap:6px;position:relative;z-index:2}
+.program-subjects span{padding:7px 14px;background:var(--bone);border-radius:100px;font-size:11px;color:var(--ink-soft);font-weight:500;border:1px solid var(--line);transition:all .3s}
+.method{background:var(--ink);color:var(--paper);overflow:hidden}
+.method .eyebrow{color:var(--gold-soft)}
+.method .eyebrow::before{background:var(--gold-soft)}
+.method .display em{color:var(--gold-soft)}
+.method .lead{color:rgba(247,240,223,.7)}
+.method-grid{margin-top:100px;display:grid;gap:0}
+.step{display:grid;grid-template-columns:100px 1fr 1.4fr 60px;gap:60px;padding:60px 0;border-top:1px solid rgba(247,240,223,.12);align-items:start;transition:all .6s cubic-bezier(.22,.61,.36,1);position:relative}
+.step:last-child{border-bottom:1px solid rgba(247,240,223,.12)}
+.step::before{content:'';position:absolute;top:0;left:-56px;width:0;height:100%;background:var(--gold);transition:width .5s cubic-bezier(.22,.61,.36,1)}
+.step:hover::before{width:56px}
+.step:hover{padding-left:30px}
+.step-num{font-family:'JetBrains Mono',monospace;font-size:12px;color:var(--gold-soft);letter-spacing:.18em;padding-top:12px}
+.step-title{font-family:'Fraunces',serif;font-size:52px;font-weight:300;line-height:1;transition:color .4s;font-variation-settings:"opsz" 144}
+.step:hover .step-title{color:var(--gold-soft)}
+.step-title em{font-style:italic;color:var(--gold-soft);font-weight:400}
+.step-desc{color:rgba(247,240,223,.75);font-size:16px;line-height:1.75;padding-top:14px}
+.step-arrow{color:var(--gold-soft);font-size:32px;opacity:0;transform:translateX(-20px);transition:all .4s;padding-top:8px;font-family:'Fraunces',serif;font-style:italic}
+.step:hover .step-arrow{opacity:1;transform:translateX(0)}
+.features{background:var(--paper)}
+.features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:100px;background:var(--line);border:1px solid var(--line)}
+.feature{padding:50px 44px;background:var(--paper);transition:all .5s cubic-bezier(.22,.61,.36,1);position:relative;overflow:hidden}
+.feature::before{content:'';position:absolute;top:0;left:0;width:100%;height:2px;background:var(--wine);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.22,.61,.36,1)}
+.feature:hover::before{transform:scaleX(1)}
+.feature:hover{background:var(--paper-warm)}
+.feature-num{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.15em;color:var(--gold);margin-bottom:30px}
+.feature-icon{width:64px;height:64px;margin-bottom:28px;transition:transform .5s cubic-bezier(.34,1.56,.64,1);color:var(--wine)}
+.feature:hover .feature-icon{transform:rotate(-8deg) scale(1.1);color:var(--gold)}
+.feature-icon svg{width:100%;height:100%}
+.feature h3{font-size:28px;margin-bottom:16px;font-weight:400;font-variation-settings:"opsz" 144}
+.feature h3 em{font-style:italic;color:var(--wine)}
+.feature p{font-size:15px;color:var(--ink-soft);line-height:1.7}
+.testi{background:var(--bone)}
+.testi-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:24px;margin-top:80px}
+.testi-card{padding:44px;background:var(--paper);border-radius:4px;border:1px solid var(--line);transition:all .5s cubic-bezier(.22,.61,.36,1);position:relative;overflow:hidden}
+.testi-card:hover{transform:translateY(-8px);box-shadow:0 30px 60px -25px rgba(20,17,15,.25)}
+.testi-card:nth-child(1){grid-column:span 7}
+.testi-card:nth-child(2){grid-column:span 5;background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.testi-card:nth-child(3){grid-column:span 5;background:var(--wine);color:var(--paper);border-color:var(--wine)}
+.testi-card:nth-child(4){grid-column:span 7}
+.testi-card.dark .testi-name{color:var(--gold-soft)}
+.testi-card.dark .testi-role{color:rgba(247,240,223,.6)}
+.testi-card.dark .testi-author{border-top-color:rgba(247,240,223,.15)}
+.testi-quote-mark{font-family:'Fraunces',serif;font-size:120px;line-height:.5;color:var(--wine);font-style:italic;margin-bottom:12px;display:block;height:50px}
+.testi-card.dark .testi-quote-mark{color:var(--gold-soft)}
+.testi-quote{font-family:'Fraunces',serif;font-size:26px;line-height:1.45;margin-bottom:36px;font-weight:400;letter-spacing:-.01em;font-variation-settings:"opsz" 144}
+.testi-quote em{font-style:italic;color:var(--wine)}
+.testi-card.dark .testi-quote em{color:var(--gold-soft)}
+.testi-author{display:flex;align-items:center;gap:18px;padding-top:28px;border-top:1px solid var(--line)}
+.testi-avatar{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--wine),var(--gold));display:grid;place-items:center;color:var(--paper);font-family:'Fraunces',serif;font-weight:500;font-size:22px;font-style:italic}
+.testi-name{font-family:'Fraunces',serif;font-size:20px;color:var(--wine);font-weight:500;margin-bottom:2px;font-variation-settings:"opsz" 144}
+.testi-role{font-size:12px;color:var(--ink-mute);font-family:'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase}
+.testi-stars{position:absolute;top:44px;right:44px;color:var(--gold);letter-spacing:3px;font-size:14px}
+.pricing{background:var(--paper)}
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:90px}
+.price-card{padding:50px 40px;background:var(--paper-warm);border-radius:4px;border:1px solid var(--line);transition:all .5s cubic-bezier(.22,.61,.36,1);position:relative;overflow:hidden}
+.price-card:hover{transform:translateY(-10px);box-shadow:0 40px 80px -30px rgba(20,17,15,.25)}
+.price-card.featured{background:var(--ink);color:var(--paper);border-color:var(--ink);transform:scale(1.04)}
+.price-card.featured:hover{transform:scale(1.04) translateY(-10px)}
+.price-card.featured::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--wine),var(--gold),var(--wine));background-size:200% 100%;animation:shimmer 3s linear infinite}
+@keyframes shimmer{to{background-position:-200% 0}}
+.featured-badge{position:absolute;top:30px;right:-50px;background:var(--wine);color:var(--paper);padding:8px 60px;font-family:'JetBrains Mono',monospace;font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;transform:rotate(45deg)}
+.price-tier{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--wine);margin-bottom:14px}
+.price-card.featured .price-tier{color:var(--gold-soft)}
+.price-name{font-family:'Fraunces',serif;font-size:40px;font-weight:400;margin-bottom:10px;font-variation-settings:"opsz" 144}
+.price-name em{font-style:italic;color:var(--wine)}
+.price-card.featured .price-name em{color:var(--gold-soft)}
+.price-desc{font-size:14px;color:var(--ink-mute);margin-bottom:36px;line-height:1.6}
+.price-card.featured .price-desc{color:rgba(247,240,223,.6)}
+.price-amount{font-family:'Fraunces',serif;font-size:72px;font-weight:300;line-height:1;margin-bottom:8px;display:flex;align-items:baseline;gap:6px;font-variation-settings:"opsz" 144}
+.price-amount .currency{font-size:24px;color:var(--ink-mute)}
+.price-card.featured .price-amount .currency{color:var(--gold-soft)}
+.price-amount em{font-style:italic;color:var(--wine)}
+.price-card.featured .price-amount em{color:var(--gold-soft)}
+.price-period{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-mute);margin-bottom:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.price-card.featured .price-period{color:rgba(247,240,223,.5);border-bottom-color:rgba(247,240,223,.15)}
+.price-features{list-style:none;margin-bottom:44px}
+.price-features li{padding:12px 0;font-size:14px;display:flex;align-items:center;gap:14px;line-height:1.5}
+.price-features li::before{content:'';width:6px;height:6px;background:var(--wine);border-radius:50%;flex-shrink:0}
+.price-card.featured .price-features li::before{background:var(--gold)}
+.price-cta{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:100px;font-weight:600;font-size:13px;letter-spacing:.04em;transition:all .4s cubic-bezier(.22,.61,.36,1);position:relative;overflow:hidden}
+.price-card.featured .price-cta{background:var(--wine)}
+.price-cta span{position:relative;z-index:2}
+.price-cta::before{content:'';position:absolute;inset:0;background:var(--wine);transform:translateY(101%);transition:transform .4s cubic-bezier(.22,.61,.36,1)}
+.price-card.featured .price-cta::before{background:var(--gold)}
+.price-card.featured .price-cta:hover{color:var(--ink)}
+.price-cta:hover::before{transform:translateY(0)}
+.price-cta .arrow{width:28px;height:28px;background:var(--paper);color:var(--ink);border-radius:50%;display:grid;place-items:center;position:relative;z-index:2;transition:transform .4s}
+.price-cta:hover .arrow{transform:rotate(45deg)}
+.price-cta .arrow svg{width:12px;height:12px}
+.faq{background:var(--bone)}
+.faq-list{margin-top:80px;max-width:1000px;margin-left:auto;margin-right:auto}
+.faq-item{border-bottom:1px solid var(--line);padding:36px 0;cursor:pointer;position:relative}
+.faq-item:first-child{border-top:1px solid var(--line)}
+.faq-item summary{list-style:none;display:flex;justify-content:space-between;align-items:center;font-family:'Fraunces',serif;font-size:28px;font-weight:400;transition:color .4s,padding .4s;line-height:1.3;font-variation-settings:"opsz" 144}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:'+';font-size:36px;color:var(--wine);transition:transform .5s cubic-bezier(.34,1.56,.64,1);font-family:'Manrope',sans-serif;font-weight:300;flex-shrink:0;margin-left:24px}
+.faq-item[open] summary::after{transform:rotate(135deg)}
+.faq-item:hover summary{color:var(--wine);padding-left:16px}
+.faq-item p{margin-top:24px;color:var(--ink-soft);line-height:1.8;font-size:16px;max-width:800px;padding-left:16px;border-left:2px solid var(--gold)}
+.cta{background:var(--wine);color:var(--paper);overflow:hidden;position:relative;padding:160px 56px}
+.cta::before{content:'';position:absolute;top:-200px;right:-200px;width:600px;height:600px;border-radius:50%;background:radial-gradient(circle,rgba(212,184,132,.3),transparent 70%);animation:pulseGlow 8s ease-in-out infinite}
+.cta::after{content:'';position:absolute;bottom:-250px;left:-150px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(20,17,15,.4),transparent 70%);animation:pulseGlow 10s ease-in-out infinite reverse}
+@keyframes pulseGlow{0%,100%{transform:scale(1);opacity:.6}50%{transform:scale(1.3);opacity:1}}
+.cta-content{text-align:center;position:relative;z-index:2;max-width:1000px;margin:0 auto}
+.cta .eyebrow{color:var(--gold-soft);justify-content:center}
+.cta .eyebrow::before{background:var(--gold-soft)}
+.cta-title{font-size:clamp(56px,9vw,140px);font-weight:300;margin-bottom:32px;line-height:.95;letter-spacing:-.035em;font-variation-settings:"opsz" 144}
+.cta-title em{font-style:italic;color:var(--gold-soft);font-weight:400}
+.cta-sub{font-size:20px;margin-bottom:56px;opacity:.9;line-height:1.6;max-width:700px;margin-left:auto;margin-right:auto}
+.cta-actions{display:flex;gap:20px;justify-content:center;flex-wrap:wrap;align-items:center}
+.cta .btn-magnetic{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.cta .btn-magnetic::before{background:var(--ink)}
+.cta .btn-magnetic:hover{color:var(--paper)}
+.cta .btn-magnetic .arrow{background:var(--wine);color:var(--paper)}
+.cta .btn-magnetic:hover .arrow{background:var(--gold-soft);color:var(--ink)}
+.cta-link{color:var(--paper);text-decoration:none;font-size:14px;font-weight:600;padding:22px 0;border-bottom:1px solid var(--paper);transition:all .3s;display:inline-flex;align-items:center;gap:10px}
+.cta-link:hover{color:var(--gold-soft);border-bottom-color:var(--gold-soft);gap:16px}
+footer{background:var(--ink);color:var(--paper);padding:100px 56px 40px;position:relative;z-index:2;overflow:hidden}
+.footer-top{max-width:1400px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:80px;padding-bottom:80px;border-bottom:1px solid rgba(247,240,223,.15)}
+.footer-brand .logo{color:var(--paper);margin-bottom:28px;font-size:36px}
+.footer-brand p{color:rgba(247,240,223,.7);font-size:16px;line-height:1.7;max-width:420px}
+.footer-col h4{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-soft);margin-bottom:24px;font-weight:500}
+.footer-col ul{list-style:none}
+.footer-col li{margin-bottom:12px}
+.footer-col a{color:rgba(247,240,223,.75);text-decoration:none;font-size:15px;transition:all .3s;position:relative;display:inline-block}
+.footer-col a:hover{color:var(--gold-soft);transform:translateX(4px)}
+.footer-bot{max-width:1400px;margin:40px auto 0;display:flex;justify-content:space-between;align-items:center;font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(247,240,223,.5);flex-wrap:wrap;gap:20px}
+.socials{display:flex;gap:14px}
+.socials a{width:42px;height:42px;border-radius:50%;background:rgba(247,240,223,.08);border:1px solid rgba(247,240,223,.15);display:grid;place-items:center;color:var(--paper);text-decoration:none;transition:all .4s cubic-bezier(.22,.61,.36,1);font-size:12px;font-weight:600}
+.socials a:hover{background:var(--gold);border-color:var(--gold);color:var(--ink);transform:translateY(-4px)}
+.watermark{font-family:'Fraunces',serif;font-size:clamp(120px,26vw,380px);font-style:italic;color:rgba(247,240,223,.04);text-align:center;line-height:.85;margin-top:80px;pointer-events:none;user-select:none;font-weight:300;letter-spacing:-.04em;font-variation-settings:"opsz" 144}
+@media (max-width:1024px){.programs-grid,.features-grid,.pricing-grid{grid-template-columns:repeat(2,1fr)}.testi-grid{grid-template-columns:1fr}.testi-card{grid-column:span 1!important}.portrait-grid,.programs-head{grid-template-columns:1fr;gap:60px}.hero-bottom{grid-template-columns:1fr;gap:50px}.hero-actions{align-items:flex-start}}
+@media (max-width:768px){nav{padding:16px 24px}nav.scrolled{padding:14px 24px}.nav-links{display:none}.hero{padding:130px 24px 60px}.hero-meta{flex-direction:column;gap:16px;align-items:flex-start;margin-bottom:50px}.stats-row{grid-template-columns:repeat(2,1fr)}.section-pad{padding:90px 24px}.stats,.portrait,.cta,footer{padding-left:24px;padding-right:24px}.programs-grid,.features-grid,.pricing-grid{grid-template-columns:1fr}.footer-top{grid-template-columns:1fr;gap:50px}.step{grid-template-columns:1fr;gap:20px;padding:36px 0}.step-title{font-size:36px}.step-arrow{display:none}.manifesto{padding:100px 24px}.marquee-item{font-size:32px;gap:40px}.credentials{grid-template-columns:1fr}.price-card.featured{transform:scale(1)}.price-card.featured:hover{transform:translateY(-10px)}*,*::before,*::after{cursor:auto!important}.cursor,.cursor-ring{display:none}}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+<div class="cursor-ring"></div>
+<div class="progress" id="progress"></div>
+
+<nav id="nav">
+  <a href="#" class="logo"><span class="logo-orb"></span>SOFI</a>
+  <ul class="nav-links">
+    <li><a href="#tentang">Tentang</a></li>
+    <li><a href="#program">Program</a></li>
+    <li><a href="#metode">Metode</a></li>
+    <li><a href="#tarif">Tarif</a></li>
+    <li><a href="#testimoni">Testimoni</a></li>
+  </ul>
+  <a href="#kontak" class="nav-cta"><span>Konsultasi Gratis</span></a>
+</nav>
+
+<header class="hero">
+  <div class="hero-bg-shapes">
+    <div class="hero-shape hs-1"></div>
+    <div class="hero-shape hs-2"></div>
+    <div class="hero-shape hs-3"></div>
+  </div>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span><span class="line"></span> Est. 2014 · Jakarta</span>
+      <span>Les Privat SD · Kelas 1 – 6</span>
+      <span>Edisi 2026 <span class="line"></span></span>
+    </div>
+    <h1 class="hero-title">
+      <span class="letter">S</span><span class="letter">O</span><span class="letter">F</span><span class="letter">I</span>
+      <span class="sub">— bimbingan privat untuk siswa SD —</span>
+    </h1>
+    <div class="hero-bottom">
+      <p class="hero-desc">Pendidikan eksklusif yang dirancang dengan <span class="accent">sabar, sadar, dan penuh perhatian.</span> Setiap anak diajak menemukan ritme belajarnya sendiri — bukan dipaksa mengejar tempo orang lain.</p>
+      <div class="hero-actions">
+        <a href="#kontak" class="btn-magnetic" data-magnetic>
+          <span>Mulai Perjalanan</span>
+          <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+        </a>
+        <div class="hero-rating">
+          <span class="stars">★★★★★</span>
+          <span>4.9 dari 350+ keluarga</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">
+    <span>Scroll</span>
+    <div class="arrow-down"></div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-track">
+    <div class="marquee-item">Matematika <span class="marquee-ornament">✦</span> Bahasa <em>Indonesia</em> <span class="marquee-ornament">✦</span> IPA <span class="marquee-ornament">✦</span> IPS <span class="marquee-ornament">✦</span> Bahasa <em>Inggris</em> <span class="marquee-ornament">✦</span> Calistung <span class="marquee-ornament">✦</span> Persiapan <em>Ujian</em> <span class="marquee-ornament">✦</span></div>
+    <div class="marquee-item">Matematika <span class="marquee-ornament">✦</span> Bahasa <em>Indonesia</em> <span class="marquee-ornament">✦</span> IPA <span class="marquee-ornament">✦</span> IPS <span class="marquee-ornament">✦</span> Bahasa <em>Inggris</em> <span class="marquee-ornament">✦</span> Calistung <span class="marquee-ornament">✦</span> Persiapan <em>Ujian</em> <span class="marquee-ornament">✦</span></div>
+  </div>
+</div>
+
+<section class="stats">
+  <div class="stats-row">
+    <div class="stat reveal"><div class="stat-num"><em>10</em><span class="plus">+</span></div><div class="stat-label">Tahun Berkarya</div></div>
+    <div class="stat reveal rd1"><div class="stat-num">350<span class="plus">+</span></div><div class="stat-label">Siswa Terbantu</div></div>
+    <div class="stat reveal rd2"><div class="stat-num"><em>98</em><span class="plus">%</span></div><div class="stat-label">Tingkat Kepuasan</div></div>
+    <div class="stat reveal rd3"><div class="stat-num">1:1</div><div class="stat-label">Privat Eksklusif</div></div>
+  </div>
+</section>
+
+<section class="manifesto reveal">
+  <span class="eyebrow center">— Filosofi —</span>
+  <h2 class="manifesto-quote">Setiap anak adalah <em>bintang</em> yang bersinar dalam <span class="highlight">waktunya sendiri</span>. Tugas kami sederhana: <em>menjaga cahayanya</em> tetap menyala.</h2>
+  <div class="manifesto-sign">— Sofi</div>
+</section>
+
+<section class="portrait" id="tentang">
+  <div class="portrait-grid">
+    <div class="reveal">
+      <div class="portrait-frame">
+        <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <linearGradient id="bg-grad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#5A1F2E"/><stop offset="100%" stop-color="#3A1320"/></linearGradient>
+            <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F2D2B0"/><stop offset="100%" stop-color="#E5BC95"/></linearGradient>
+            <linearGradient id="hair" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B0F08"/><stop offset="100%" stop-color="#3A2010"/></linearGradient>
+            <linearGradient id="blouse" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#F7F0DF"/><stop offset="100%" stop-color="#E5D5B0"/></linearGradient>
+          </defs>
+          <rect width="400" height="500" fill="url(#bg-grad)"/>
+          <circle cx="60" cy="80" r="80" fill="#B8965A" opacity="0.15"/>
+          <circle cx="340" cy="420" r="100" fill="#D4B884" opacity="0.1"/>
+          <path d="M 110 500 Q 110 380 200 365 Q 290 380 290 500 Z" fill="url(#blouse)"/>
+          <path d="M 175 380 L 200 410 L 225 380 L 220 365 L 180 365 Z" fill="url(#blouse)" stroke="#B8965A" stroke-width="1.5"/>
+          <rect x="185" y="290" width="30" height="50" fill="#E5BC95"/>
+          <ellipse cx="200" cy="340" rx="18" ry="6" fill="#D4A87F"/>
+          <ellipse cx="200" cy="240" rx="62" ry="76" fill="url(#skin)"/>
+          <path d="M 138 230 Q 130 140 200 130 Q 270 140 262 230 Q 280 260 270 290 L 255 280 Q 260 220 260 200 Q 255 175 235 165 Q 200 155 165 165 Q 145 175 140 200 Q 140 220 145 280 L 130 290 Q 120 260 138 230 Z" fill="url(#hair)"/>
+          <path d="M 148 200 Q 155 175 200 170 Q 245 175 252 200 Q 230 195 200 195 Q 170 195 148 200 Z" fill="url(#hair)"/>
+          <circle cx="142" cy="252" r="4" fill="#D4B884"/>
+          <circle cx="258" cy="252" r="4" fill="#D4B884"/>
+          <line x1="142" y1="256" x2="142" y2="265" stroke="#B8965A" stroke-width="1.5"/>
+          <line x1="258" y1="256" x2="258" y2="265" stroke="#B8965A" stroke-width="1.5"/>
+          <path d="M 170 222 Q 180 219 192 222" stroke="#1B0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <path d="M 208 222 Q 220 219 230 222" stroke="#1B0F08" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+          <ellipse cx="180" cy="240" rx="3.5" ry="4.5" fill="#1B0F08"/>
+          <ellipse cx="220" cy="240" rx="3.5" ry="4.5" fill="#1B0F08"/>
+          <ellipse cx="181" cy="238" rx="1" ry="1.5" fill="#FFF"/>
+          <ellipse cx="221" cy="238" rx="1" ry="1.5" fill="#FFF"/>
+          <path d="M 200 250 Q 198 265 195 272 Q 200 275 205 272 Q 202 265 200 250" fill="#D4A87F" opacity="0.4"/>
+          <path d="M 186 285 Q 200 292 214 285 Q 210 290 200 291 Q 190 290 186 285" fill="#9C3A24"/>
+          <ellipse cx="160" cy="265" rx="10" ry="6" fill="#E89B7A" opacity="0.4"/>
+          <ellipse cx="240" cy="265" rx="10" ry="6" fill="#E89B7A" opacity="0.4"/>
+          <text x="80" y="120" font-family="serif" font-size="24" fill="#D4B884">✦</text>
+          <text x="310" y="180" font-family="serif" font-size="18" fill="#D4B884">✦</text>
+          <text x="340" y="320" font-family="serif" font-size="20" fill="#D4B884">✦</text>
+          <text x="70" y="380" font-family="serif" font-size="16" fill="#D4B884">✦</text>
+        </svg>
+        <div class="portrait-stamp">
+          <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <defs><path id="circ-path" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0"/></defs>
+            <text fill="#E5D5B0" font-family="JetBrains Mono, monospace" font-size="8" letter-spacing="2"><textPath href="#circ-path">SOFI · EST 2014 · JAKARTA · PREMIUM · </textPath></text>
+          </svg>
+          <div class="portrait-stamp-inner">S</div>
+        </div>
+        <div class="portrait-caption">
+          <strong>Sofi</strong>
+          Pengajar · 2014 — Sekarang
+        </div>
+      </div>
+    </div>
+    <div class="portrait-text">
+      <div class="reveal">
+        <span class="eyebrow">— Sosok di Balik —</span>
+        <h2 class="display">Pendidik yang <em>mendengar</em> sebelum mengajar.</h2>
+      </div>
+      <div class="reveal rd1" style="margin-top:40px;">
+        <p>Saya <em>Sofi</em> — sarjana pendidikan dengan satu keyakinan sederhana: setiap anak memiliki cahayanya sendiri. Pekerjaan saya bukan menyalakan, tetapi memastikan cahaya itu tidak padam karena tekanan, kebosanan, atau metode yang tidak tepat.</p>
+        <p>Selama lebih dari satu dekade, saya mendampingi anak-anak SD bukan hanya untuk mendapat nilai bagus, tetapi untuk menemukan rasa bangga pada proses belajar mereka sendiri.</p>
+        <div class="credentials">
+          <div class="cred"><div class="cred-mark">01</div><strong>S.Pd. PGSD</strong><span>Universitas Negeri</span></div>
+          <div class="cred"><div class="cred-mark">02</div><strong>10+ Tahun</strong><span>Pengalaman Mengajar</span></div>
+          <div class="cred"><div class="cred-mark">03</div><strong>Tersertifikasi</strong><span>Pengajar Profesional</span></div>
+          <div class="cred"><div class="cred-mark">04</div><strong>Metode Personal</strong><span>Adaptif per Anak</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="programs section-pad" id="program">
+  <div class="container">
+    <div class="programs-head">
+      <div class="reveal">
+        <span class="eyebrow">— Program Kelas —</span>
+        <h2 class="display">Satu pengajar.<br/><em>Enam jenjang.</em> Tak terhitung kemungkinan.</h2>
+      </div>
+      <p class="lead reveal rd1">Kurikulum dirancang khusus untuk setiap jenjang kelas — dari fondasi paling awal hingga persiapan ujian akhir SD.</p>
+    </div>
+    <div class="programs-grid">
+      <article class="program-card reveal" style="--accent:#5A1F2E;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 1 SD</div>
+        <h3>Fondasi <em>Calistung</em></h3>
+        <p>Membangun kemampuan dasar membaca, menulis, dan berhitung dengan pendekatan ramah dan tidak menekan.</p>
+        <div class="program-subjects"><span>Membaca</span><span>Menulis</span><span>Berhitung</span></div>
+        <div class="program-num">01</div>
+      </article>
+      <article class="program-card reveal rd1" style="--accent:#B8965A;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 2 SD</div>
+        <h3>Lancar <em>Membaca</em></h3>
+        <p>Memperkuat literasi awal, operasi hitung sederhana, dan pengenalan konsep dasar IPA & IPS.</p>
+        <div class="program-subjects"><span>Matematika</span><span>B. Indonesia</span><span>Tematik</span></div>
+        <div class="program-num">02</div>
+      </article>
+      <article class="program-card reveal rd2" style="--accent:#6B7A4F;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 3 SD</div>
+        <h3>Eksplorasi <em>Pengetahuan</em></h3>
+        <p>Mengembangkan rasa ingin tahu lewat eksperimen sederhana, perkalian, pembagian, dan menulis kreatif.</p>
+        <div class="program-subjects"><span>Perkalian</span><span>IPA</span><span>IPS</span></div>
+        <div class="program-num">03</div>
+      </article>
+      <article class="program-card reveal" style="--accent:#7A2D3E;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 4 SD</div>
+        <h3>Berpikir <em>Kritis</em></h3>
+        <p>Soal cerita, pecahan, sejarah Indonesia, dan latihan menulis paragraf yang terstruktur dan logis.</p>
+        <div class="program-subjects"><span>Pecahan</span><span>Soal Cerita</span><span>Karangan</span></div>
+        <div class="program-num">04</div>
+      </article>
+      <article class="program-card reveal rd1" style="--accent:#D4B884;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 5 SD</div>
+        <h3>Pendalaman <em>Materi</em></h3>
+        <p>Geometri, sistem peredaran darah, geografi, dan grammar dasar bahasa Inggris untuk persiapan kelas akhir.</p>
+        <div class="program-subjects"><span>Geometri</span><span>Biologi</span><span>Grammar</span></div>
+        <div class="program-num">05</div>
+      </article>
+      <article class="program-card reveal rd2" style="--accent:#14110F;" data-tilt>
+        <div class="ornament"></div>
+        <div class="program-tag">Kelas 6 SD</div>
+        <h3>Persiapan <em>Ujian</em></h3>
+        <p>Intensif US/USP, drilling soal HOTS, simulasi ujian, dan strategi menjawab untuk masuk SMP favorit.</p>
+        <div class="program-subjects"><span>Drilling</span><span>Try Out</span><span>HOTS</span></div>
+        <div class="program-num">06</div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="method section-pad" id="metode">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— Metode Pengajaran —</span>
+      <h2 class="display">Bukan sekadar les.<br/>Sebuah <em>perjalanan</em> yang dirancang dengan hati.</h2>
+      <p class="lead">Setiap sesi mengikuti alur yang sudah teruji, disesuaikan dengan tempo dan gaya belajar setiap anak.</p>
+    </div>
+    <div class="method-grid">
+      <div class="step reveal">
+        <div class="step-num">01 / DIAGNOSA</div>
+        <div class="step-title">Memahami <em>setiap anak</em></div>
+        <div class="step-desc">Sesi awal untuk mengenali gaya belajar, kekuatan, dan area yang perlu diperkuat. Tidak ada anak yang sama — pendekatan kami juga tidak.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step reveal rd1">
+        <div class="step-num">02 / RENCANA</div>
+        <div class="step-title">Rancang <em>kurikulum</em> personal</div>
+        <div class="step-desc">Kurikulum 1-on-1 yang menyesuaikan materi sekolah, target orang tua, dan ritme belajar anak. Fleksibel namun terstruktur.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step reveal rd2">
+        <div class="step-num">03 / PRAKTIK</div>
+        <div class="step-title">Belajar yang <em>menyenangkan</em></div>
+        <div class="step-desc">Kombinasi diskusi, latihan soal, games edukatif, dan sistem reward — anak tetap fokus tanpa merasa terbebani.</div>
+        <div class="step-arrow">→</div>
+      </div>
+      <div class="step reveal rd3">
+        <div class="step-num">04 / EVALUASI</div>
+        <div class="step-title">Laporan <em>transparan</em></div>
+        <div class="step-desc">Setiap bulan, orang tua menerima laporan progres lengkap dengan rekomendasi konkret untuk mendukung anak di rumah.</div>
+        <div class="step-arrow">→</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features section-pad">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— Mengapa SOFI —</span>
+      <h2 class="display">Lebih dari sekadar <em>nilai bagus</em>.</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature reveal">
+        <div class="feature-num">01 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><circle cx="24" cy="24" r="10"/><circle cx="24" cy="24" r="2" fill="currentColor"/></svg></div>
+        <h3>1-on-1 <em>Eksklusif</em></h3>
+        <p>Fokus penuh pada satu anak setiap sesi. Tidak ada gangguan, tidak ada anak yang tertinggal.</p>
+      </div>
+      <div class="feature reveal rd1">
+        <div class="feature-num">02 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18l18-12 18 12v22a4 4 0 01-4 4H10a4 4 0 01-4-4V18z"/><path d="M18 42V24h12v18"/></svg></div>
+        <h3>Datang ke <em>Rumah</em></h3>
+        <p>Belajar di lingkungan paling nyaman bagi anak — di rumah, didampingi penuh dengan kehangatan.</p>
+      </div>
+      <div class="feature reveal rd2">
+        <div class="feature-num">03 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 4l6 14h14l-11 9 4 14-13-9-13 9 4-14-11-9h14z"/></svg></div>
+        <h3>Pengajar <em>Berpengalaman</em></h3>
+        <p>10+ tahun mengajar siswa SD dengan rekam jejak peningkatan nilai yang konsisten dan terukur.</p>
+      </div>
+      <div class="feature reveal">
+        <div class="feature-num">04 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 22l4 4 10-10"/><path d="M42 24v14a4 4 0 01-4 4H10a4 4 0 01-4-4V10a4 4 0 014-4h22"/></svg></div>
+        <h3>Sesuai <em>Kurikulum</em></h3>
+        <p>Selaras dengan Kurikulum Merdeka dan kebutuhan sekolah. Anak siap menghadapi PR & ujian.</p>
+      </div>
+      <div class="feature reveal rd1">
+        <div class="feature-num">05 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="24" cy="24" r="20"/><path d="M24 12v12l8 4"/></svg></div>
+        <h3>Jadwal <em>Fleksibel</em></h3>
+        <p>Pilih waktu yang paling cocok untuk anak — pagi, siang, sore, weekday atau weekend.</p>
+      </div>
+      <div class="feature reveal rd2">
+        <div class="feature-num">06 / 06</div>
+        <div class="feature-icon"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M42 30a4 4 0 01-4 4H14l-8 8V10a4 4 0 014-4h28a4 4 0 014 4v20z"/><path d="M14 18h20M14 26h12"/></svg></div>
+        <h3>Laporan <em>Berkala</em></h3>
+        <p>Orang tua selalu update perkembangan anak. Konsultasi terbuka kapan saja via WhatsApp.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="testi section-pad" id="testimoni">
+  <div class="container">
+    <div class="reveal">
+      <span class="eyebrow">— Cerita Mereka —</span>
+      <h2 class="display">Suara orang tua yang sudah <em>mempercayakan</em>.</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote-mark">"</span>
+        <p class="testi-quote">Anak saya yang dulu <em>takut matematika</em>, sekarang justru paling semangat saat jadwal les tiba. Pendekatannya benar-benar berhasil membangun kepercayaan diri.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">A</div>
+          <div><div class="testi-name">Ibu Andini</div><div class="testi-role">Orang tua · Kelas 3 SD</div></div>
+        </div>
+      </div>
+      <div class="testi-card dark reveal rd1">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote-mark">"</span>
+        <p class="testi-quote">Pelaporan progresnya <em>detail dan jujur</em>. Kami tahu persis di mana anak berkembang.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">R</div>
+          <div><div class="testi-name">Bapak Rizky</div><div class="testi-role">Orang tua · Kelas 5 SD</div></div>
+        </div>
+      </div>
+      <div class="testi-card dark reveal rd2">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote-mark">"</span>
+        <p class="testi-quote">Anak saya berhasil masuk <em>SMP impiannya</em>. Terima kasih atas dedikasinya.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">D</div>
+          <div><div class="testi-name">Ibu Dewi</div><div class="testi-role">Orang tua · Alumni Kelas 6</div></div>
+        </div>
+      </div>
+      <div class="testi-card reveal rd3">
+        <div class="testi-stars">★★★★★</div>
+        <span class="testi-quote-mark">"</span>
+        <p class="testi-quote">Selain mengajar materi, ada juga penanaman <em>kebiasaan belajar mandiri</em>. Anak saya jadi lebih tertib dan percaya diri di sekolah. Investasi yang sangat sepadan.</p>
+        <div class="testi-author">
+          <div class="testi-avatar">N</div>
+          <div><div class="testi-name">Ibu Nurul</div><div class="testi-role">Orang tua · Kelas 2 SD</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pricing section-pad" id="tarif">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="eyebrow center">— Tarif Les —</span>
+      <h2 class="display" style="margin-left:auto;margin-right:auto;max-width:1000px;">Investasi terbaik untuk <em>masa depan</em> anak.</h2>
+    </div>
+    <div class="pricing-grid">
+      <div class="price-card reveal">
+        <div class="price-tier">Paket 01</div>
+        <div class="price-name"><em>Reguler</em></div>
+        <p class="price-desc">Untuk pendampingan harian yang konsisten</p>
+        <div class="price-amount"><span class="currency">Rp</span><em>150</em>k</div>
+        <div class="price-period">per sesi · 60 menit</div>
+        <ul class="price-features">
+          <li>1 sesi · 60 menit per pertemuan</li>
+          <li>Pendampingan PR & tugas sekolah</li>
+          <li>Materi sesuai kurikulum</li>
+          <li>Laporan bulanan via WhatsApp</li>
+        </ul>
+        <a href="#kontak" class="price-cta"><span>Pilih Paket</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div class="price-card featured reveal rd1">
+        <div class="featured-badge">Populer</div>
+        <div class="price-tier">Paket 02</div>
+        <div class="price-name"><em>Premium</em></div>
+        <p class="price-desc">Paket bulanan dengan benefit lengkap</p>
+        <div class="price-amount"><span class="currency">Rp</span><em>1.4</em>jt</div>
+        <div class="price-period">per bulan · 12 sesi</div>
+        <ul class="price-features">
+          <li>12 sesi · 60 menit per bulan</li>
+          <li>Modul belajar eksklusif</li>
+          <li>Tryout & simulasi soal berkala</li>
+          <li>Konsultasi WhatsApp 24/7</li>
+          <li>Laporan progres mingguan</li>
+        </ul>
+        <a href="#kontak" class="price-cta"><span>Pilih Paket</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
+      <div class="price-card reveal rd2">
+        <div class="price-tier">Paket 03</div>
+        <div class="price-name"><em>Intensif</em></div>
+        <p class="price-desc">Khusus persiapan ujian Kelas 6 SD</p>
+        <div class="price-amount"><span class="currency">Rp</span><em>2.2</em>jt</div>
+        <div class="price-period">per bulan · 16 sesi</div>
+        <ul class="price-features">
+          <li>16 sesi · 90 menit per bulan</li>
+          <li>Drilling soal HOTS intensif</li>
+          <li>Try Out berkala</li>
+          <li>Strategi masuk SMP favorit</li>
+          <li>Mentoring orang tua</li>
+        </ul>
+        <a href="#kontak" class="price-cta"><span>Pilih Paket</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq section-pad">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <span class="eyebrow center">— Pertanyaan —</span>
+      <h2 class="display" style="margin-left:auto;margin-right:auto;">Yang sering <em>ditanyakan</em>.</h2>
+    </div>
+    <div class="faq-list reveal">
+      <details class="faq-item" open>
+        <summary>Bagaimana cara mendaftar les privat?</summary>
+        <p>Cukup hubungi kami via WhatsApp atau isi formulir kontak. Kami akan jadwalkan sesi konsultasi gratis untuk mengenal kebutuhan anak Anda, lalu menyusun rencana belajar yang sesuai.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah pengajar datang ke rumah?</summary>
+        <p>Ya, pengajaran dilakukan langsung di rumah siswa untuk kenyamanan maksimal. Untuk wilayah tertentu di luar jangkauan, tersedia opsi les online via Zoom dengan kualitas yang sama.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Mata pelajaran apa saja yang diajarkan?</summary>
+        <p>Semua mata pelajaran utama SD: Matematika, Bahasa Indonesia, IPA, IPS, Bahasa Inggris, serta Calistung untuk kelas rendah. Materi disesuaikan dengan kurikulum sekolah masing-masing anak.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Bagaimana jika anak saya pemalu atau sulit fokus?</summary>
+        <p>Justru itu spesialisasi kami. Pendekatan personal yang sabar dan adaptif digunakan. Sesi awal selalu untuk membangun kenyamanan terlebih dahulu sebelum masuk ke materi belajar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah jadwal les bisa disesuaikan?</summary>
+        <p>Tentu. Jadwal sangat fleksibel: pagi, siang, sore, weekday, atau weekend. Reschedule juga dimungkinkan jika diberitahu minimal 1 hari sebelumnya.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Apakah tersedia masa percobaan?</summary>
+        <p>Ya — sesi konsultasi pertama gratis. Untuk sesi berbayar pertama, jika orang tua merasa tidak cocok, dapat berhenti tanpa kewajiban melanjutkan paket apa pun.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="cta" id="kontak">
+  <div class="cta-content reveal">
+    <span class="eyebrow">— Mari Mulai —</span>
+    <h2 class="cta-title">Setiap anak<br/>layak dibimbing dengan <em>seksama</em>.</h2>
+    <p class="cta-sub">Konsultasi pertama gratis. Mari bicara tentang anak Anda — apa yang ia butuhkan, apa yang ia cintai, dan ke mana ia ingin tumbuh.</p>
+    <div class="cta-actions">
+      <a href="#" class="btn-magnetic" data-magnetic>
+        <span>Hubungi via WhatsApp</span>
+        <span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M7 17L17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a href="#" class="cta-link">Kirim Pesan <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-top">
+    <div class="footer-brand">
+      <a href="#" class="logo"><span class="logo-orb"></span>SOFI</a>
+      <p>Les privat premium untuk siswa SD kelas 1 hingga 6. Mendampingi setiap anak meraih versi terbaik dari dirinya, dengan pendekatan yang personal, sabar, dan penuh perhatian.</p>
+    </div>
+    <div class="footer-col">
+      <h4>— Navigasi</h4>
+      <ul><li><a href="#tentang">Tentang</a></li><li><a href="#program">Program</a></li><li><a href="#metode">Metode</a></li><li><a href="#tarif">Tarif</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>— Program</h4>
+      <ul><li><a href="#">Kelas 1 – 2 SD</a></li><li><a href="#">Kelas 3 – 4 SD</a></li><li><a href="#">Kelas 5 – 6 SD</a></li><li><a href="#">Intensif Ujian</a></li></ul>
+    </div>
+    <div class="footer-col">
+      <h4>— Kontak</h4>
+      <ul><li><a href="#">+62 812-XXXX-XXXX</a></li><li><a href="#">halo@sofi.id</a></li><li><a href="#">Jakarta & sekitarnya</a></li></ul>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <span>© 2026 SOFI · Mendidik dengan hati</span>
+    <div class="socials">
+      <a href="#" aria-label="Instagram">IG</a>
+      <a href="#" aria-label="TikTok">TT</a>
+      <a href="#" aria-label="WhatsApp">WA</a>
+      <a href="#" aria-label="YouTube">YT</a>
+    </div>
+  </div>
+  <div class="watermark">Sofi</div>
+</footer>
+
+<script>
+const cursor=document.querySelector('.cursor'),ring=document.querySelector('.cursor-ring');
+if(window.innerWidth>768){
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cursor.style.left=mx+'px';cursor.style.top=my+'px'});
+  (function loop(){rx+=(mx-rx)*.15;ry+=(my-ry)*.15;ring.style.left=rx+'px';ring.style.top=ry+'px';requestAnimationFrame(loop)})();
+  document.querySelectorAll('a,button,summary,.program-card,.stat,.testi-card,.price-card,[data-magnetic]').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{cursor.classList.add('active');ring.classList.add('active')});
+    el.addEventListener('mouseleave',()=>{cursor.classList.remove('active');ring.classList.remove('active')});
+  });
+}
+const nav=document.getElementById('nav'),progress=document.getElementById('progress');
+window.addEventListener('scroll',()=>{
+  if(window.scrollY>30)nav.classList.add('scrolled');else nav.classList.remove('scrolled');
+  progress.style.width=(window.scrollY/(document.documentElement.scrollHeight-window.innerHeight)*100)+'%';
+});
+const obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})},{threshold:.12,rootMargin:'0px 0px -100px 0px'});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',function(e){const t=document.querySelector(this.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth',block:'start'})}})});
+if(window.innerWidth>768){
+  document.querySelectorAll('[data-magnetic]').forEach(b=>{
+    b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2;b.style.transform=`translate(${x*.2}px,${y*.2}px)`});
+    b.addEventListener('mouseleave',()=>b.style.transform='translate(0,0)');
+  });
+  document.querySelectorAll('[data-tilt]').forEach(c=>{
+    c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,cx=r.width/2,cy=r.height/2,rx=((y-cy)/cy)*-6,ry=((x-cx)/cx)*6;c.style.transform=`perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg) translateZ(20px)`});
+    c.addEventListener('mouseleave',()=>c.style.transform='perspective(1200px) rotateX(0) rotateY(0) translateZ(0)');
+  });
+}
+const shapes=document.querySelectorAll('.hero-shape');
+document.addEventListener('mousemove',e=>{const x=(e.clientX/window.innerWidth-.5)*2,y=(e.clientY/window.innerHeight-.5)*2;shapes.forEach((s,i)=>{const it=(i+1)*12;s.style.translate=`${x*it}px ${y*it}px`})});
+</script>
+</body>
+</html>
